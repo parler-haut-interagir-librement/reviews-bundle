@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=980128fd0a4661fa58a375878ee10da292626c03f1230538d1f36a7e3863bbfc -->
+<!-- phil-dev source-sha256=d40b33d2049088a26e784443ecd1216ba2ccc15a81ee0e612073a45ed922da99 -->
 # phil/reviews-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/reviews-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/reviews-bundle)
 
 **Avis et notes modérés sur un produit, un jeu ou un lieu, avec avis multicritères et votes d'utilité dès la première
 version.**
@@ -75,7 +77,7 @@ Les avis du jeu `catan` sont alors à `/reviews/game/catan`.
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente, Symfony 8.2 ou une version plus récente et Doctrine DBAL 4.5 ou une version plus
+PHP 8.5 ou une version plus récente, Symfony 8.2.2 ou une version plus récente et Doctrine DBAL 4.5 ou une version plus
 récente.
 
 ## Contribuer

@@ -1,5 +1,7 @@
 # phil/reviews-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/reviews-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/reviews-bundle)
+
 **Moderated reviews and ratings of a product, game or place, with multi-criteria reviews and helpfulness votes from
 the first version.**
 
@@ -74,7 +76,7 @@ The reviews of the game `catan` are then at `/reviews/game/catan`.
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2 or later and Doctrine DBAL 4.5 or later.
+PHP 8.5 or later, Symfony 8.2.2 or later and Doctrine DBAL 4.5 or later.
 
 ## Contributing
 

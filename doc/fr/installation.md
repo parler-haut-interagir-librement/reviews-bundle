@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a3e4b238610b2c87ab64c45ddb88ad6d8947fae61e6d2a394052d0d3bd3253bd -->
+<!-- phil-dev source-sha256=e9c04685f1de7cf61adf4fe53c5cabaf3ff9b883d743f005436337219868855e -->
 # Installation
 
 ```sh
@@ -46,8 +46,8 @@ recettes `Rating`, `Button`, `Badge`, `Input`, `Checkbox` et `Textarea` du kit P
 Symfony UX :
 
 ```sh
-composer require symfony/twig-bundle symfony/ux-twig-component phil/ux-kit
-php bin/console ux:install rating button badge input checkbox textarea --kit=github.com/parler-haut-interagir-librement/ux-kit
+composer require symfony/twig-bundle symfony/ux-twig-component phil/ux-kit-bundle
+php bin/console ux:install rating button badge input checkbox textarea --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 Avec AssetMapper, le contrôleur Stimulus des votes est servi sans étape de construction.
@@ -64,5 +64,5 @@ Avec AssetMapper, le contrôleur Stimulus des votes est servi sans étape de con
 | `symfony/security-bundle` | Le membre courant et ceux qui répondent, à partir de l'utilisateur connecté. |
 | `symfony/console` | `phil:reviews:recompute`. |
 
-Le paquet exige PHP 8.5 ou une version plus récente, Symfony 8.2 ou une version plus récente et Doctrine DBAL 4.5 ou
+Le paquet exige PHP 8.5 ou une version plus récente, Symfony 8.2.2 ou une version plus récente et Doctrine DBAL 4.5 ou
 une version plus récente.
