@@ -6,6 +6,26 @@ All notable changes to `phil/reviews-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.6-alpha - 2026-12-22
+
+### Changed
+
+- The development requirements take `phil/structured-data` 0.2, the minor version published on 2026-12-18, and no
+  earlier one.
+- The development requirements take `phil/ux-kit-bundle` 0.10, the minor version released with it, and no earlier one.
+- The development requirements take `phil/moderation-bundle` 0.5, the minor version released with it, and no earlier
+  one.
+- The test kernel draws with the UX kit of its own checkout: it read the one of the main checkout first, so that the
+  tests run in a worktree proved another version of the kit.
+- A test holds the page of a subject to its number of queries, so that no query is added for each row. The development
+  requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Security
+
+- Refuses `twig/twig` before 3.32.1 when installed: the security release of Twig of 2026-12-21 fixes the advisories on
+  the earlier versions, which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`,
+  `CVE-2026-156285` and `CVE-2026-156286`.
+
 ## 0.1.5-alpha - 2026-12-18
 
 ### Changed

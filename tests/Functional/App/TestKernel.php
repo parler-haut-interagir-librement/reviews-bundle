@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Phil\ReviewsBundle\Tests\Functional\App;
 
 use Override;
+use Phil\DevTools\Testing\Query\QueryCountingMiddleware;
 use Psr\EventDispatcher\EventDispatcherInterface as PsrEventDispatcherInterface;
 use Psr\Log\NullLogger;
 use RuntimeException;
@@ -72,7 +73,7 @@ final class TestKernel extends Kernel
         }
 
         $kit = array_find(
-            [__DIR__.'/../../../../../../phil/packages/ux-kit-bundle', __DIR__.'/../../../../../vendor/phil/ux-kit-bundle'],
+            [__DIR__.'/../../../../ux-kit-bundle', __DIR__.'/../../../../../vendor/phil/ux-kit-bundle'],
             static fn (string $directory): bool => is_file($directory.'/manifest.json'),
         ) ?? __DIR__.'/../../../vendor/phil/ux-kit-bundle';
 
@@ -87,6 +88,7 @@ final class TestKernel extends Kernel
 
     private function configureContainer(ContainerConfigurator $container): void
     {
+        QueryCountingMiddleware::register($container);
         $container->extension('framework', [
             'secret' => 'a test secret of sixteen bytes',
             'test' => true,
