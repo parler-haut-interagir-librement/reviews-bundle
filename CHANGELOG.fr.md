@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9ad020a23361cfc4ac0b9a20e284b9306c9d4758e091f9f9cdcdeef43dc71153 -->
+<!-- phil-dev source-sha256=8cc380e1508a22ccdc7fb59c48ee2ebdff30d056f303ee24825cd1d9c4da0d1b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `phil/reviews-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-26
+
+**À faire en mettant à niveau** : lancez la migration qui ajoute la colonne `version` à `phil_review`, avant que le
+nouveau code serve des requêtes ; les avis déjà là prennent 0.
+
+### Sécurité
+
+- **Rupture.** Un avis n'est enregistré que par-dessus la version où il a été lu. `Reviews` lisait un avis, le changeait
+  et le réécrivait en entier : une modification, une réponse ou une contestation qui croisait un retrait republiait
+  l'avis retiré, celle qui croisait un effacement ramenait son auteur et son texte, et celle qui croisait une
+  suppression laissait des notes sans avis. `ReviewRepository::save()` lance maintenant `StaleReview` et n'écrit rien ;
+  `Reviews` relit l'avis et revérifie ses règles, trois fois au plus, puis refuse avec une `ReviewRefused` que la page
+  traduit. L'effacement d'une personne fait de même, et échoue plutôt que d'annoncer parti un auteur qui ne l'est pas.
+  Un dépôt de votre cru conserve la version (`Review::$version`), et un avis enregistré se relit avant d'être enregistré
+  une deuxième fois.
+- `ReviewRepository::published()` et `RatingRepository::ranking()` refusent une limite sous 1 et un décalage sous 0 avec
+  `InvalidReview`, avant toute requête : SQLite lit toutes les lignes pour une limite négative.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/ux-kit-bundle` 0.11, la version mineure publiée avec elle, et aucune
+  plus ancienne.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
 
 ## 0.1.6-alpha - 2026-12-22
 

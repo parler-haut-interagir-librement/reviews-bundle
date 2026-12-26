@@ -6,6 +6,29 @@ All notable changes to `phil/reviews-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-26
+
+**To do when upgrading**: run the migration that adds the column `version` to `phil_review`, before the new code serves
+requests; the reviews already there take 0.
+
+### Security
+
+- **Break.** A review is saved only over the version it was read at. `Reviews` read a review, changed it and wrote all
+  of it again: an edit, a response or a contest that crossed a withdrawal published the withdrawn review again, one that
+  crossed an erasure brought its author and text back, and one that crossed a removal left scores without a review.
+  `ReviewRepository::save()` now throws `StaleReview` and writes nothing; `Reviews` reads the review again and checks its
+  rules again, three times at most, then refuses with a `ReviewRefused` that the page translates. The erasure of a
+  person does the same, and fails rather than report an author gone who is not. A store of your own keeps the version
+  (`Review::$version`), and a review saved is read again before it is saved a second time.
+- `ReviewRepository::published()` and `RatingRepository::ranking()` refuse a limit under 1 and an offset under 0 with
+  `InvalidReview`, before any query: SQLite reads every row for a negative limit.
+
+### Changed
+
+- The development requirements take `phil/ux-kit-bundle` 0.11, the minor version released with it, and no earlier one.
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+
 ## 0.1.6-alpha - 2026-12-22
 
 ### Changed
