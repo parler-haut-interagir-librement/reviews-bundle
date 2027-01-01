@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=38f61750a437f754a121a614fc0f09e3b190c32579b18fac4ed1f553a917ce8e -->
+<!-- phil-dev source-sha256=3882170c36ca2c5195bd1f12ea4d854549eb53039ca197b4e864876b346113c7 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `phil/reviews-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2027-01-01
+
+### Corrigé
+
+- `Reviews::edit()` appelé sans `Compensation` garde celle que l'auteur a déclarée, alors qu'il l'effaçait de l'avis
+  affiché ; `Compensation::none()` la retire. Le formulaire du bundle la donne toujours.
+- La documentation installe les recettes du kit une à la fois, et dit que `symfony/http-client` est nécessaire : sa
+  commande en nommait plusieurs, ce que `ux:install` refuse.
+- Un numéro de page trop grand pour un entier dans l'adresse, `?page=99999999999999999999`, se lit de nouveau comme la
+  page la plus lointaine : le Serializer de Symfony 8.2.3 le refuse, et la première page s'affichait.
 
 ## 0.3.0-alpha - 2026-12-29
 
